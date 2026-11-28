@@ -1,84 +1,164 @@
 # Attendance IQ
 
-Upload your college attendance PDF and get an interactive analytics dashboard: overall and
-per-subject attendance, theory vs practical, monthly trends, alerts, and exactly how many lectures
-you need to reach your target. Built with Python and Streamlit.
+<p align="center">
+  <strong>Understand your attendance. Plan your next move.</strong>
+</p>
 
-**Stateless and privacy-first.** No accounts, no database, no files, no cookies, no browser storage.
-Every upload is an independent, in-memory calculation. All numbers come from deterministic Python
-arithmetic. No AI model is used on your data. See [PRIVACY.md](PRIVACY.md) for the honest limits.
+<p align="center">
+  A privacy-first college attendance analyzer built with Python and Streamlit.
+</p>
+
+<p align="center">
+  <a href="https://attendance-iq-k5dz27kp2aeadeskww73hz.streamlit.app">
+    <img src="https://img.shields.io/badge/LAUNCH%20APP-Open%20Attendance%20IQ-E3BD55?style=for-the-badge" alt="Launch Attendance IQ">
+  </a>
+</p>
+
+---
+
+## Overview
+
+Attendance IQ transforms your college attendance PDF into an interactive analytics dashboard.
+
+Upload your attendance report to understand your overall attendance, compare individual subjects, track monthly trends, identify attendance risks, and calculate exactly how many lectures you need to attend to reach your target.
+
+No manual calculations. No complicated spreadsheets. Just a clearer picture of your attendance.
 
 ## Features
 
-- **PDF to dashboard:** upload, extract, validate, calculate, visualise.
-- **Accurate maths:** `attendance % = attended / conducted x 100`; overall uses session totals (never an
-  average of subjects); a subject with no confirmed sessions shows "Insufficient data", not 0%.
-- **Configurable policy:** choose how each code (P, A, AG, L, NU, or any code in the report's legend) is counted;
-  set the subject threshold (default 70%), overall target (default 75%) and the "Critical" gap.
-- **Theory/practical detection** with truncation-aware grouping (`Statis ... Prac` joins `Statistical ...`),
-  and an editable classification table for corrections.
-- **Forecast:** `n = ceil((t x C - A) / (1 - t))` with exact fractions, for overall and each theory/practical part.
-  A mathematical projection, not a timetable prediction.
-- **Charts (Plotly):** monthly trend, subject comparison, theory vs practical, present/absent split,
-  weekday pattern, running overall attendance.
-- **PDF report** generated in memory (reportlab) and handed straight to the browser.
-- **Honest extraction:** real parsing checks (header, row coverage, serial continuity, codes, dates,
-  duplicates, overlaps), a review gate when rows are missing, and nothing is silently dropped.
-- **Errors handled:** not a PDF, corrupt, password-protected, empty, scanned (no selectable text),
-  too large, unsupported layout.
+- **Overall Attendance:** Get your overall attendance percentage using actual attended and conducted session totals.
+- **Subject-wise Analytics:** View attendance percentages and status for individual subjects.
+- **Theory vs Practical:** Analyse theory and practical attendance separately.
+- **Monthly Trends:** Track how your attendance changes over time.
+- **Interactive Visualisations:** Explore attendance patterns through interactive charts.
+- **Attendance Alerts:** Identify subjects that fall below your selected attendance threshold.
+- **Smart Forecasting:** Calculate the number of consecutive lectures required to reach your desired attendance target.
+- **Custom Attendance Policy:** Configure attendance codes and thresholds according to your college's rules.
+- **PDF Export:** Generate a downloadable attendance analytics report.
 
-## Run locally
+## Privacy First
+
+Your attendance data should remain yours.
+
+Attendance IQ is designed around privacy:
+
+- No user accounts or registration.
+- No application database.
+- No permanent storage of uploaded attendance reports.
+- No AI model or external AI API processing your attendance data.
+- Calculations are performed using deterministic Python logic.
+- Uploaded files are processed in memory.
+
+**Important:** These are application-level design choices, not a guarantee that the hosting platform or your browser processes no technical data. Read [PRIVACY.md](PRIVACY.md) for details and limitations.
+
+## How It Works
+
+1. **Upload:** Select your college attendance PDF.
+2. **Extract:** The application reads and validates the attendance records.
+3. **Analyse:** Attendance percentages, subject statistics and trends are calculated.
+4. **Explore:** View your results through the interactive dashboard.
+5. **Forecast:** Find out how many lectures you need to attend to reach your target.
+6. **Export:** Download your attendance report as a PDF.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application logic |
+| Streamlit | Web application and dashboard |
+| Pandas | Data processing |
+| PDFPlumber | PDF text extraction |
+| Plotly | Interactive charts |
+| ReportLab | PDF report generation |
+| Pytest | Automated testing |
+
+## Run Locally
+
+Want to run Attendance IQ on your own machine?
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/luciferjan/attendance-iq.git
+cd attendance-iq
+```
+
+**2. Create and activate a virtual environment**
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt
-streamlit run app.py
-pytest                              # run the tests
+source .venv/bin/activate
 ```
 
-Optional regression test against your own report (never commit it):
+For Windows:
 
 ```bash
-ATTENDANCE_IQ_SAMPLE_PDF=/path/to/report.pdf pytest tests/test_real_pdf.py
+.venv\Scripts\activate
 ```
 
-## Deploy
+**3. Install dependencies**
 
-Step-by-step GitHub and Streamlit Community Cloud instructions: [DEPLOYMENT.md](DEPLOYMENT.md).
-
-## Project layout
-
-```
-app.py                         Streamlit entry point
-attendance_iq/
-  config.py                    limits, palette, font switch
-  parsing/                     pdf_reader (bytes -> text), sap_parser, validation, extractor, errors
-  domain/                      models, policy (status treatments), subjects (normaliser)
-  engine/                      calculations, forecast
-  report/pdf_report.py         in-memory PDF export
-  ui/                          styles (design system), components, charts, views
-tests/                         unit, parser, engine, report and app smoke tests (synthetic data only)
-.streamlit/config.toml         theme, upload limit, telemetry off, no browser stack traces
+```bash
+pip install -r requirements.txt
 ```
 
-## Supporting another college's PDF layout
+**4. Launch the application**
 
-1. Create `attendance_iq/parsing/<name>_parser.py` with a class extending `BaseParser`:
-   `can_parse(pages) -> 0..1` scores how well the layout fits, `parse(pages) -> ParsedReport` returns records.
-2. Add an instance to `PARSERS` in `attendance_iq/parsing/extractor.py`.
-3. Add synthetic-text tests like those in `tests/test_sap_parser.py`.
+```bash
+streamlit run app.py
+```
 
-The extractor picks the best-scoring parser automatically; validation, calculations and UI are shared.
+The application will open in your browser.
 
-## Known limitations
+**5. Run tests (optional)**
 
-- Reads text-based PDFs only. Scanned PDFs are detected and rejected with a clear message (OCR is a future extension).
-- The built-in parser targets the SAP-style "Attendance Report" (Sr, Course Name, Date, Start Time, End Time, Attendance).
-  Other layouts need a parser as described above.
-- Theory/practical detection is heuristic (suffixes such as Practical, Prac, Lab, (P)); use the Settings table to correct it.
-- AG and L treatment varies by college; defaults count both as attended, so check your college's rules.
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+## Project Structure
+
+```text
+attendance-iq/
+│
+├── attendance_iq/
+│   ├── domain/       # Data models and attendance rules
+│   ├── engine/       # Calculations and forecasting
+│   ├── parsing/      # PDF extraction and validation
+│   ├── report/       # PDF report generation
+│   └── ui/           # Dashboard, charts and styling
+│
+├── tests/            # Automated tests
+├── .streamlit/       # Streamlit configuration
+├── app.py            # Application entry point
+├── requirements.txt  # Application dependencies
+├── README.md
+├── PRIVACY.md
+├── DEPLOYMENT.md
+└── LICENSE
+```
+
+## Limitations
+
+- Currently supports text-based PDFs, not scanned image-only PDFs.
+- The built-in parser is designed for SAP-style college attendance reports.
+- Other college PDF formats may require additional parser support.
+- Theory and practical classification is automatic but can be manually corrected.
+- Attendance-code interpretation may vary between colleges, so review your policy settings before relying on the results.
+
+## Future Scope
+
+Potential improvements include OCR support for scanned PDFs, additional college report formats, and more advanced attendance insights.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  <strong>Attendance IQ</strong>
+  <br>
+  Built to make attendance tracking simpler, clearer and smarter.
+</p>
