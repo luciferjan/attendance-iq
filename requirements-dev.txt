@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+pypdf>=5      # creates an encrypted test PDF
+pillow>=10    # creates an image-only test PDF

@@ -1,0 +1,23 @@
+[theme]
+base = "dark"
+primaryColor = "#C7A34A"
+backgroundColor = "#090908"
+secondaryBackgroundColor = "#11100E"
+textColor = "#F2EEE5"
+font = "sans serif"
+
+[server]
+maxUploadSize = 10            # MB, mirrors attendance_iq.config.MAX_UPLOAD_BYTES
+enableXsrfProtection = true
+enableCORS = true
+headless = true
+
+[browser]
+gatherUsageStats = false      # no Streamlit telemetry
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"     # never show stack traces (which could echo data) in the browser
+
+[logger]
+level = "warning"
