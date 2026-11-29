@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import datetime
 
 import pandas as pd
-import streamlit as str
+import streamlit as st
 
 from attendance_iq import config
 from attendance_iq.domain.models import ExtractionResult
