@@ -8,8 +8,10 @@ State rules (stateless by design):
 
 from __future__ import annotations
 
+from datetime import datetime
+
 import pandas as pd
-import streamlit as st
+import streamlit as str
 
 from attendance_iq import config
 from attendance_iq.domain.models import ExtractionResult
@@ -422,9 +424,16 @@ def dashboard(result: ExtractionResult) -> None:
 
 def run() -> None:
     result = st.session_state.get(EXTRACTION)
+
     if result is None:
         landing()
     elif _blocking_issues(result) and not st.session_state.get(ACK):
         review_gate(result)
     else:
         dashboard(result)
+
+    st.divider()
+    st.caption(
+        f"© {datetime.now().year} Alankar Janawalekar. All rights reserved.",
+        text_alignment="center",
+    )
