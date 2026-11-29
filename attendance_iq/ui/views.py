@@ -48,21 +48,12 @@ def nav(show_reset: bool) -> None:
 
 
 def copyright_footer() -> None:
-    """Display a copyright notice with the current year."""
+    st.markdown("---")
     st.markdown(
-        f"""
-        <div style="
-            text-align: center;
-            padding: 24px 0 12px;
-            margin-top: 50px;
-            border-top: 1px solid rgba(227, 189, 85, 0.25);
-            color: #B8AD9B;
-            font-size: 12px;
-            letter-spacing: 1px;
-        ">
-            © {datetime.now().year} Alankar Janawalekar. All Rights Reserved.
-        </div>
-        """,
+        f"<p style='text-align:center; color:#B8AD9B; "
+        f"font-size:12px; letter-spacing:1px; padding:12px 0;'>"
+        f"© {datetime.now().year} Alankar Janawalekar. All Rights Reserved."
+        f"</p>",
         unsafe_allow_html=True,
     )
 
