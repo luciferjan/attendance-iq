@@ -1,3 +1,4 @@
+
 """Streamlit screens: landing/upload, review gate, and the analytics dashboard.
 
 State rules (stateless by design):
@@ -44,6 +45,26 @@ def nav(show_reset: bool) -> None:
         else:
             render('<div class="iq-label" style="text-align:right">Stateless · No accounts · No storage</div>')
     render('<div style="border-bottom:1px solid var(--border);margin:.2rem 0 0"></div>')
+
+
+def copyright_footer() -> None:
+    """Display a copyright notice with the current year."""
+    st.markdown(
+        f"""
+        <div style="
+            text-align: center;
+            padding: 24px 0 12px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(227, 189, 85, 0.25);
+            color: #B8AD9B;
+            font-size: 12px;
+            letter-spacing: 1px;
+        ">
+            © {datetime.now().year} Alankar Janawalekar. All Rights Reserved.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 # ---------------------------------------------------------------- landing
@@ -109,6 +130,8 @@ def landing() -> None:
             "Self-hosted deployments can switch this off in `attendance_iq/config.py`."
         )
 
+    copyright_footer()
+
 
 # ---------------------------------------------------------------- review gate
 def _blocking_issues(result: ExtractionResult) -> list[str]:
@@ -131,6 +154,8 @@ def review_gate(result: ExtractionResult) -> None:
         st.session_state[ACK] = True
         st.rerun()
     right.button("Upload a different PDF", on_click=_reset, key="reset_gate", width="stretch")
+
+    copyright_footer()
 
 
 # ---------------------------------------------------------------- settings
@@ -421,6 +446,8 @@ def dashboard(result: ExtractionResult) -> None:
     render('<div class="iq-label" style="margin-top:3rem;text-align:center">Calculated in your session only · '
            "Nothing is stored · Use “Upload another PDF” to clear everything</div>")
 
+    copyright_footer()
+
 
 def run() -> None:
     result = st.session_state.get(EXTRACTION)
@@ -431,9 +458,3 @@ def run() -> None:
         review_gate(result)
     else:
         dashboard(result)
-
-    st.divider()
-    st.caption(
-        f"© {datetime.now().year} Alankar Janawalekar. All rights reserved.",
-        text_alignment="center",
-    )
